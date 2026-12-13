@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="FILMKIT — Analog Camera for Android. Build your camera, find your film."/>
+    <title>FILMKIT — Analog Camera</title>
+    <link rel="icon" type="image/svg+xml" href="../icon_filmkit.svg"/>
+    <link rel="stylesheet" href="assets/fonts/fonts.css"/>
+    <link rel="stylesheet" href="../assets/css/portal.css"/>
+
+    <!-- CORE ARCHITECTURE MODULES -->
+    <script src="../assets/js/core/data-validator.js"></script>
+    <script src="../assets/js/core/app-repository.js"></script>
+    <script src="../assets/js/core/category-service.js"></script>
+    <script src="../assets/js/core/search-engine.js"></script>
+    <script src="../assets/js/core/filter-engine.js"></script>
+    <script src="../assets/js/core/sort-engine.js"></script>
+    <script src="../assets/js/core/style-registry.js"></script>
+    <script src="../assets/js/core/preferences.js"></script>
+    <script src="../assets/js/core/app-store.js"></script>
+    <script src="../assets/js/core/selectors.js"></script>
+
+    <!-- PRODUCT MODEL & ENGINE -->
+    <script src="../assets/js/core/theme-mode-service.js"></script>
+    <script src="../assets/js/product/filmkit-data.js"></script>
+    <script src="../assets/js/product/product-engine.js"></script>
+
+    <!-- LOCALIZATION ENGINE (18 LOCALES) -->
+    <script src="assets/js/i18n/locale-registry.js"></script>
+    <script src="assets/js/i18n/locale-preferences.js"></script>
+    <script src="assets/js/i18n/localization-service.js"></script>
+    <script src="assets/js/i18n/language-selector.js"></script>
+
+    <!-- IMMERSIVE PHOTOGRAPHY VIEWER -->
+    <link rel="stylesheet" href="assets/css/photo-viewer.css"/>
+    <script src="assets/js/photo-viewer.js"></script>
+
+    <style>
+        .fk-minimal-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 36px 32px;
+            background-color: transparent;
+            border: none;
+            box-shadow: none;
+            font-family: var(--filmkit-font-family) !important;
+        }
+
+        @media (max-width: 768px) {
+            .fk-minimal-container {
+                padding: 20px 18px;
+            }
+        }
+
+        /* BRAND IDENTITY SCALE */
+        .fk-header-brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 44px;
+        }
+
+        .fk-brand-icon {
+            width: 54px;
+            height: 54px;
+            border: none;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .fk-brand-title {
+            font-family: var(--filmkit-font-family);
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--filmkit-text-primary, var(--portal-text));
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        @media (max-width: 640px) {
+            .fk-brand-title {
+                font-size: 28px;
+            }
+        }
+
+        /* HERO INTRO & TYPOGRAPHY REFINEMENT */
+        .fk-hero-intro {
+            margin-bottom: 52px;
+        }
+
+        .filmkit-headline, .fk-headline {
+            font-family: var(--filmkit-font-family);
+            font-size: clamp(34px, 6vw, 80px);
+            font-weight: 600;
+            color: var(--filmkit-text-primary, var(--portal-text));
+            line-height: 1.06;
+            letter-spacing: -0.035em;
+            text-transform: none;
+            margin-bottom: 22px;
+        }
+
+        .fk-description {
+            font-family: var(--filmkit-font-family);
+            font-size: 19px;
+            font-weight: 400;
+            color: var(--filmkit-text-secondary, var(--portal-muted));
+            letter-spacing: -0.005em;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            max-width: 640px;
+        }
+
+        @media (max-width: 768px) {
+            .fk-description {
+                font-size: 16px;
+            }
+        }
+
+        .fk-monetization-msg {
+            font-family: var(--filmkit-font-family);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--filmkit-text-primary, var(--portal-text));
+            letter-spacing: -0.01em;
+            line-height: 1.5;
+            margin-bottom: 26px;
+        }
+
+        @media (max-width: 768px) {
+            .fk-monetization-msg {
+                font-size: 16px;
+            }
+        }
+
+        /* MINIMAL GOOGLE PLAY ACTION BUTTON */
+        .fk-cta-btn {
+            font-family: var(--filmkit-font-family) !important;
+            background-color: var(--filmkit-action-background, #171714);
+            color: var(--filmkit-action-text, #ffffff) !important;
+            padding: 14px 26px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0;
+            line-height: 1.3;
+            text-transform: none;
+            border-radius: 4px;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .fk-cta-btn:hover {
+            background-color: #38BDF8;
+            color: #171714 !important;
+            text-decoration: none;
+        }
+
+        @media (max-width: 640px) {
+            .fk-cta-btn {
+                padding: 12px 22px;
+                font-size: 14px;
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* 12-PHOTO EDITORIAL GALLERY GRID (4 COLS x 3 ROWS) */
+        .fk-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 52px;
+        }
+
+        @media (max-width: 1024px) {
+            .fk-gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .fk-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+        }
+
+        .fk-gallery-item {
+            background-color: transparent;
+            border: none;
+            overflow: hidden;
+        }
+
+        .fk-gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 640px) {
+            .fk-gallery-item img {
+                height: 140px;
+            }
+        }
+
+        /* MINIMAL FOOTER */
+        .fk-minimal-footer {
+            font-family: var(--filmkit-font-family);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--filmkit-text-muted, var(--portal-muted));
+            letter-spacing: 0;
+            line-height: 1.5;
+            border: none;
+        }
+
+        @media (max-width: 640px) {
+            .fk-minimal-footer {
+                font-size: 12px;
+            }
+        }
+
+        .fk-footer-nav {
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .fk-footer-nav a {
+            color: var(--filmkit-text-secondary, var(--portal-link));
+            text-decoration: none;
+        }
+
+        .fk-footer-nav a:hover {
+            color: var(--portal-link-hover);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fk-minimal-container">
+        <!-- BRAND HEADER -->
+        <header class="fk-header-brand">
+            <img src="../icon_filmkit.svg" alt="FILMKIT" class="fk-brand-icon"/>
+            <div>
+                <div class="fk-brand-title">FILMKIT</div>
+            </div>
+        </header>
+
+        <!-- 1. HERO INTRO SECTION -->
+        <section class="fk-hero-intro">
+            <h1 class="filmkit-headline"><span data-i18n="hero.headlineFirst">Build your camera.</span><br/><span data-i18n="hero.headlineSecond">Find your film.</span></h1>
+            <p class="fk-description" data-i18n="hero.description">
+                Combine 24 cameras, 64 lenses, 100 films and 40 filters to create a look that's entirely your own.
+            </p>
+            <div class="fk-monetization-msg" data-i18n="hero.purchaseMessage">One-time purchase. No subscription.</div>
+            <a href="https://play.google.com/store/apps/dev?id=4762229976399806756" target="_blank" rel="noopener noreferrer" class="fk-cta-btn" data-i18n="hero.downloadAction">Get it on Google Play ↗</a>
+        </section>
+
+        <!-- 2. 12-PHOTO EDITORIAL PHOTOGRAPHY GALLERY GRID -->
+        <section class="fk-gallery-grid">
+            <div class="fk-gallery-item"><img src="assets/photography/demo/photo-01.webp" alt="FILMKIT Photograph — Warm Color Golden Hour" loading="eager"/></div>
+            <div class="fk-gallery-item"><img src="assets/photography/demo/photo-02.webp" alt="FILMKIT Photograph — Tungsten City Night" loading="eager"/></div>
+            <div class="fk-gallery-item"><img src="assets/photography/demo/photo-03.webp" alt="FILMKIT Photograph — Monochrome B&amp;W Street" loading="eager"/></div>
+            <div class="fk-gallery-item"><img src="assets/photography/demo/photo-04.webp" alt="FILMKIT Photograph — Soft Pastel Landscape" loading="eager"/></div>
+            <div class="fk-gallery-item"><img src="assets/photography/demo/photo-05.webp" alt="FILMKIT Photograph — Japanese Everyday Life" loading="lazy"/></div>
+            <div class="fk-gallery-item"><img src="assets/photography/demo/photo-06.webp" alt="FILMKIT Photograph — Vivid Color Automobile" loading="lazy"/></div>
+            <div class="fk-gallery-item"><img src="assets/photography/demo/photo-07.webp" alt="FILMKIT Photograph — Direct Flash Moment" loading="lazy"/></div>
+            <div class="fk-gallery-item"><img src="assets/photography/demo/photo-08.webp" alt="FILMKIT Photograph — Natural Light Interior" loading="lazy"/></div>
+            <div class="fk-gallery-item"><img src="assets/photography/demo/photo-09.webp" alt="FILMKIT Photograph — Muted Mountain Fog" loading="lazy"/></div>
+            <div class="fk-gallery-item"><img src="assets/photography/demo/photo-10.webp" alt="FILMKIT Photograph — Blue Hour Evening" loading="lazy"/></div>
+            <div class="fk-gallery-item"><img src="assets/photography/demo/photo-11.webp" alt="FILMKIT Photograph — Summer Memory Coast" loading="lazy"/></div>
+            <div class="fk-gallery-item"><img src="assets/photography/demo/photo-12.webp" alt="FILMKIT Photograph — Architectural Mono Shadow" loading="lazy"/></div>
+        </section>
+
+        <!-- 3. MINIMAL FOOTER WITH COMPACT LANGUAGE SELECTOR -->
+        <footer class="fk-minimal-footer">
+            <nav class="fk-footer-nav">
+                <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a> ·
+                <a href="support.html" data-i18n="footer.support">Support</a> ·
+                <a href="#" id="theme-toggle-btn" style="cursor: pointer; text-decoration: none;" onclick="ThemeModeService.toggleThemeMode(); return false;">🌙 Dark Mode</a>
+            </nav>
+            <div data-i18n="footer.copyright">© 2026 FILMKIT Project. All rights reserved.</div>
+        </footer>
+    </div>
+
+</body>
+</html>
